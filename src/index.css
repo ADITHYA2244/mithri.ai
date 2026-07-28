@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 15% 6%;
+    --foreground: 40 20% 95%;
+
+    --card: 30 12% 10%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 30 12% 10%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 24 95% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 350 70% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 30 10% 14%;
+    --muted-foreground: 30 12% 50%;
+
+    --accent: 45 100% 55%;
+    --accent-foreground: 30 15% 6%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 30 10% 18%;
+    --input: 30 10% 18%;
+    --ring: 24 95% 55%;
+
+    --radius: 1rem;
+
+    --kiosk-glow: 24 95% 55%;
+    --kiosk-surface: 30 12% 12%;
+    --kiosk-pulse: 350 70% 55%;
+
+    --gradient-warm: linear-gradient(135deg, hsl(24 95% 55%), hsl(350 70% 55%));
+    --gradient-gold: linear-gradient(135deg, hsl(45 100% 55%), hsl(24 95% 55%));
+    --gradient-sunset: linear-gradient(135deg, hsl(350 70% 55%), hsl(280 60% 50%));
+
+    --sidebar-background: 30 12% 8%;
+    --sidebar-foreground: 40 20% 90%;
+    --sidebar-primary: 24 95% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 30 10% 14%;
+    --sidebar-accent-foreground: 40 20% 90%;
+    --sidebar-border: 30 10% 18%;
+    --sidebar-ring: 24 95% 55%;
+  }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes voice-wave {
+  0%, 100% { height: 8px; }
+  50% { height: 28px; }
+}
+
+@keyframes arrow-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes track-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.tutorial-overlay {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.tutorial-spotlight {
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.75), 0 0 20px hsl(var(--kiosk-glow) / 0.4);
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+.tutorial-arrow {
+  animation: arrow-bounce 1s ease-in-out infinite;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, hsl(24 95% 55%), hsl(350 70% 55%), hsl(45 100% 55%));
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass-card {
+  background: hsl(30 12% 10% / 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid hsl(30 10% 18% / 0.5);
+}
+
+.glow-primary {
+  box-shadow: 0 0 30px hsl(24 95% 55% / 0.3), 0 0 60px hsl(24 95% 55% / 0.1);
+}
+
+.glow-secondary {
+  box-shadow: 0 0 30px hsl(350 70% 55% / 0.3), 0 0 60px hsl(350 70% 55% / 0.1);
+}
+
+.glow-accent {
+  box-shadow: 0 0 30px hsl(45 100% 55% / 0.3), 0 0 60px hsl(45 100% 55% / 0.1);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
